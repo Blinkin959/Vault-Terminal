@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Terminal</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #000;
+    color: #00ff00;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .terminal {
+    max-width: 800px;
+    width: 90%;
+    background-color: rgba(0,0,0,0.8);
+    padding: 20px;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+  }
+
+  .blinking {
+    animation: blink 1s step-start 0s infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  h1, h2 {
+    margin: 5px 0;
+    text-align: center;
+  }
+
+  #apod-img {
+    max-width: 100%;
+    margin-top: 10px;
+    border: 1px solid #00ff00;
+    border-radius: 4px;
+  }
+
+  p {
+    line-height: 1.5em;
+  }
+</style>
+</head>
+<body>
+<div class="terminal">
+  <h1 class="blinking">ACCESS GRANTED</h1>
+  <h2>Welcome, Vault Keeper</h2>
+  <p>Congratulations! You have successfully unlocked the secret terminal.</p>
+  <p>Thank you for running our D&D campaigns — your worlds will never be forgotten.</p>
+
+  <div id="apod">
+    <h3>Cosmic Inspiration</h3>
+    <p id="apod-title">Loading...</p>
+    <img id="apod-img" src="" alt="Astronomy Picture of the Day">
+    <p id="apod-desc"></p>
+  </div>
+</div>
+
+<script>
+// NASA APOD API (demo key)
+const apiKey = 'DEMO_KEY'; // Replace with your own for higher usage limits
+const apodUrl = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+
+fetch(apodUrl)
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById('apod-title').innerText = data.title;
+    document.getElementById('apod-img').src = data.url;
+    document.getElementById('apod-desc').innerText = data.explanation;
+  })
+  .catch(err => {
+    document.getElementById('apod-title').innerText = "Failed to load NASA APOD";
+    document.getElementById('apod-desc').innerText = "Try refreshing the page.";
+  });
+</script>
+</body>
+</html>
